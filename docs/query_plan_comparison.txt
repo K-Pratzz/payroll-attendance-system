@@ -1,0 +1,22 @@
+Late-marks report on 95,600 attendance rows (200 employees x 22 months)
+
+Query:
+  SELECT emp_id, att_date, check_in FROM attendance WHERE att_date BETWEEN '2026-10-01' AND '2026-10-31' AND check_in > '09:30:00' ORDER BY emp_id, att_date
+
+BEFORE index (full table scan expected)
+  access type : ALL
+  index used  : None
+  rows examined (estimate): 95680
+  Extra       : Using where; Using filesort
+  result rows : 1912
+  median runtime over 15 runs: 27.62 ms
+
+AFTER  CREATE INDEX idx_att_date_checkin ON attendance (att_date, check_in)
+  access type : range
+  index used  : idx_att_date_checkin
+  rows examined (estimate): 4287
+  Extra       : Using index condition; Using filesort
+  result rows : 1912
+  median runtime over 15 runs: 13.24 ms
+
+Improvement: rows examined 95,680 -> 4,287  (22.3x fewer), runtime 27.62 ms -> 13.24 ms (2.1x faster)

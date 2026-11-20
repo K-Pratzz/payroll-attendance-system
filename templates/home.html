@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block body %}
+<h2>HR / Admin Dashboard</h2>
+<div class="cards">
+ <div class="card"><div class="muted">Employees</div><div class="num">{{ counts.employees }}</div></div>
+ <div class="card"><div class="muted">Pending leave requests</div><div class="num">{{ counts.pending_leaves }}</div></div>
+ <div class="card"><div class="muted">Payroll records</div><div class="num">{{ counts.payroll_records }}</div></div>
+</div>
+<h3>Quick links</h3>
+<div class="links">
+ <a href="{{ url_for('hr_employees') }}">Manage employees</a><a href="{{ url_for('hr_attendance') }}">Mark attendance</a>
+ <a href="{{ url_for('hr_leaves') }}">Approve leaves</a><a href="{{ url_for('hr_salary') }}">Revise salary</a>
+ <a href="{{ url_for('hr_payroll') }}">Run payroll</a><a href="{{ url_for('rpt_attendance') }}">Attendance report</a><a href="{{ url_for('rpt_late') }}">Late-marks report</a>
+</div>
+{% endblock %}

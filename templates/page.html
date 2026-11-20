@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block body %}
+<h2>{{ title }}</h2>
+{% if note %}<p>{{ note }}</p>{% endif %}
+{% if show_month %}<form method="get" class="noprint"><label style="min-width:50px">Month</label> <input type="month" name="month" value="{{ month }}"> <button>Show</button></form>{% endif %}
+{% if columns %}
+<table><tr>{% for k, label in columns %}<th>{{ label }}</th>{% endfor %}</tr>
+{% for r in rows %}<tr>
+ {% for k, label in columns %}<td>
+  {% if k == '_slip' %}<a href="{{ url_for('slip', emp_id=r.emp_id, month=r.month) }}">View</a>
+  {% elif k == '_leave' %}{% if r.status == 'PENDING' %}
+    <form class="inline" method="post" action="{{ url_for('hr_leave_action', leave_id=r.leave_id, action='approve') }}"><button>Approve</button></form>
+    <form class="inline" method="post" action="{{ url_for('hr_leave_action', leave_id=r.leave_id, action='reject') }}"><button class="danger">Reject</button></form>{% endif %}
+  {% elif r[k] in ('APPROVED','PENDING','REJECTED','Late') %}<span class="badge b-{{ r[k]|lower }}">{{ r[k] }}</span>
+  {% else %}{{ r[k] if r[k] is not none else '' }}{% endif %}</td>{% endfor %}
+</tr>{% else %}<tr><td colspan="{{ columns|length }}">No records.</td></tr>{% endfor %}</table>
+{% endif %}
+{% if form_tpl %}{% include form_tpl %}{% endif %}
+{% endblock %}

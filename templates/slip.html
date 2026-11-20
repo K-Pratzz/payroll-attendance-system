@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block body %}
+<h2>Salary Slip - {{ month }}</h2>
+<table style="width:auto;min-width:460px">
+<tr><th>Employee</th><td>{{ s.full_name }} (ID {{ s.emp_id }})</td></tr>
+<tr><th>Designation / Dept</th><td>{{ s.designation }} / {{ s.dept_name }}</td></tr>
+<tr><th>Working days</th><td>{{ s.working_days }}</td></tr>
+<tr><th>Present / Leave / Absent</th><td>{{ s.days_present }} / {{ s.leave_days }} / {{ s.days_absent }}</td></tr>
+<tr><th>Basic</th><td>{{ s.basic }}</td></tr><tr><th>HRA</th><td>{{ s.hra }}</td></tr><tr><th>Allowances</th><td>{{ s.allowances }}</td></tr>
+<tr><th>Monthly gross</th><td>{{ s.monthly_gross }}</td></tr>
+<tr><th>Gross earned (after absences)</th><td>{{ s.earned_gross }}</td></tr>
+<tr><th>Tax deducted</th><td>{{ s.tax }}</td></tr>
+<tr><th>Net pay</th><td><b>{{ s.net_pay }}</b></td></tr></table>
+<p class="noprint"><button onclick="window.print()">Print slip</button></p>
+{% endblock %}

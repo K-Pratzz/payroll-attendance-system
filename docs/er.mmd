@@ -1,0 +1,55 @@
+erDiagram
+    DEPARTMENT ||--o{ EMPLOYEE : "has"
+    EMPLOYEE ||--o{ SALARY : "has salary structure"
+    EMPLOYEE ||--o{ ATTENDANCE : "marks"
+    EMPLOYEE ||--o{ LEAVE_REQUEST : "applies for"
+    EMPLOYEE ||--o{ PAYROLL : "is paid by"
+    DEPARTMENT {
+        int dept_id PK
+        string dept_name UK
+    }
+    EMPLOYEE {
+        int emp_id PK
+        string full_name
+        string email UK
+        string password_hash
+        enum role "HR or EMPLOYEE"
+        string designation
+        date join_date
+        int dept_id FK
+    }
+    SALARY {
+        int salary_id PK
+        int emp_id FK
+        decimal basic "CHECK > 0"
+        decimal hra
+        decimal allowances
+        date effective_from "UK with emp_id"
+    }
+    ATTENDANCE {
+        int att_id PK
+        int emp_id FK
+        date att_date "UK with emp_id"
+        time check_in
+        time check_out
+    }
+    LEAVE_REQUEST {
+        int leave_id PK
+        int emp_id FK
+        enum leave_type
+        date start_date
+        date end_date
+        enum status "PENDING APPROVED REJECTED"
+    }
+    PAYROLL {
+        int payroll_id PK
+        int emp_id FK
+        date pay_month "UK with emp_id"
+        int working_days
+        int days_present
+        int leave_days
+        decimal monthly_gross
+        decimal earned_gross
+        decimal tax
+        decimal net_pay
+    }

@@ -1,0 +1,3 @@
+<fieldset><legend>Generate payroll for {{ month }}</legend>
+<form method="post" action="{{ url_for('hr_payroll', month=month) }}"><button>Generate payroll for all employees</button></form>
+<small>Employees whose payroll already exists for the month are left untouched.</small></fieldset>

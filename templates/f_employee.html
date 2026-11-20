@@ -1,0 +1,7 @@
+<fieldset><legend>Add employee</legend><form method="post">
+<label>Full name</label><input name="full_name" required> <label>Email</label><input type="email" name="email" required><br>
+<label>Password</label><input type="password" name="password" required> <label>Role</label><select name="role"><option>EMPLOYEE</option><option>HR</option></select><br>
+<label>Designation</label><input name="designation" required> <label>Department</label><select name="dept_id">{% for d in depts %}<option value="{{ d.dept_id }}">{{ d.dept_name }}</option>{% endfor %}</select><br>
+<label>Join date</label><input type="date" name="join_date" required><br>
+<label>Basic</label><input type="number" step="0.01" name="basic" required> <label>HRA</label><input type="number" step="0.01" name="hra"> <label>Allowances</label><input type="number" step="0.01" name="allowances"><br>
+<button>Add employee</button></form></fieldset>
